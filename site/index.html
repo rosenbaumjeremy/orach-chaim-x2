@@ -118,6 +118,7 @@
 .mcpbtn.mcpown{text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #b8924a;border-radius:999px;color:inherit;font-weight:600;font-size:14px;white-space:nowrap}
 .mcpbtn.mcpown:hover,.mcpbtn.mcpown:focus-visible{background:#b8924a;color:#1e1406;outline:none}
 .mcpbtn .mcps{display:none}
+.mcpbtn .mcpi{width:16px;height:16px;flex:none;margin-inline-end:6px;vertical-align:-3px}
 @media(max-width:560px){.mcpbtn .mcpl{display:none}.mcpbtn .mcps{display:inline}}
 dialog.mcpdlg{width:min(520px,calc(100vw - 32px));border:0;border-top:4px solid #b8924a;border-radius:14px;padding:20px 22px;background:#faf9f6;color:#1e1c1a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:start}
 dialog.mcpdlg::backdrop{background:rgba(15,20,30,.45)}
@@ -134,10 +135,10 @@ dialog.mcpdlg button:focus-visible,dialog.mcpdlg input:focus-visible{outline:3px
 (() => {
   const URL = "https://learning-mcp.dailylearning.workers.dev/mcp";
   const T = {
-    he: { btn: "חברו ל־Claude", short: "+Claude", h: "לימוד יומי בתוך ה־Claude שלכם",
+    he: { btn: "חברו ל־AI", short: "AI", h: "לימוד יומי בתוך ה־Claude שלכם",
       p: "אפשר לחבר את כל אתרי לימוד יומי ל־Claude שלכם כמחבר (MCP connector), ולשאול עליהם מכל שיחה. ב־Claude פתחו Settings ← Connectors ← Add custom connector, והדביקו את הכתובת:",
       copy: "העתקה", ok: "הועתק ✓", note: "מתאים גם לכל עוזר AI אחר שתומך ב־MCP.", close: "סגירה" },
-    en: { btn: "Connect to Claude", short: "+Claude", h: "Daily Learning in your own Claude",
+    en: { btn: "Connect to AI", short: "AI", h: "Daily Learning in your own Claude",
       p: "Connect all the Daily Learning sites to your own Claude as an MCP connector, and ask about them from any chat. In Claude, open Settings → Connectors → Add custom connector and paste this address:",
       copy: "Copy", ok: "Copied ✓", note: "Also works with any other AI assistant that supports MCP.", close: "Close" }
   };
@@ -162,7 +163,7 @@ dialog.mcpdlg button:focus-visible,dialog.mcpdlg input:focus-visible{outline:3px
     const b = document.createElement("a");
     b.href = "#"; b.setAttribute("role", "button");
     b.className = (cls || "") + " mcpbtn";
-    b.innerHTML = '<span class="mcpl"></span><span class="mcps"></span>';
+    b.innerHTML = '<svg class="mcpi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"/></svg><span class="mcpl"></span><span class="mcps"></span>';
     b.addEventListener("click", e => { e.preventDefault(); open(); });
     b.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); open(); } });
     el.insertAdjacentElement(where, b);
