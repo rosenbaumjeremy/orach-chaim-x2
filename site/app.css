@@ -613,7 +613,13 @@ mark.hl:hover, mark.hl.lit { background: var(--topic-soft); }
 .mefpanel p { margin: 0 0 6px; }
 .mefpanel p:last-child { margin: 0; }
 .mefpanel[hidden], .allmef[hidden], .mefpicker[hidden] { display: none; }
-.mtoolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+/* the bar stays in view while the text scrolls: at the top of the text's own scrolling column on wide
+   screens, just under the top bar when the columns are stacked */
+.mtoolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 6px 0;
+  position: sticky; top: var(--mbar-top, 0px); z-index: 4; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+@media (max-width: 780px) { .mtoolbar { top: var(--topbar-h, 66px); } }
 .mtoolbar button { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; font: inherit; font-size: 12.5px; padding: 2px 9px; cursor: pointer; color: var(--muted); }
 .mtoolbar button:hover { color: var(--accent); border-color: var(--accent); }
 .mefpicker {

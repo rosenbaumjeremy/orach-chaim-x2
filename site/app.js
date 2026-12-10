@@ -2084,3 +2084,21 @@ wireResizer();
 wireSidebarToggle();
 wire();
 load();
+
+// The mefarshim bar stays in view. On phones it sticks just under the top bar (--topbar-h; the top
+// bar wraps there). On wide screens it sticks to the top of the text's own scrolling column, and when
+// the page scrolls that column's top up under the top bar, --mbar-top moves it down by as much.
+if (document.querySelector(".topbar")) {
+  const topbar = document.querySelector(".topbar");
+  const pin = () => {
+    const h = topbar.offsetHeight;
+    document.documentElement.style.setProperty("--topbar-h", `${h}px`);
+    document.querySelectorAll(".text-col").forEach((col) =>
+      col.style.setProperty("--mbar-top", `${Math.max(0, Math.round(h - col.getBoundingClientRect().top))}px`));
+  };
+  addEventListener("scroll", pin, { passive: true });
+  addEventListener("resize", pin);
+  if (window.ResizeObserver) new ResizeObserver(pin).observe(topbar);
+  new MutationObserver(pin).observe(document.body, { childList: true, subtree: false });
+  pin();
+}
