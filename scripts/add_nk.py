@@ -6,8 +6,9 @@
 The schedule: two simanim a day. It began with 167-168 on 2026-11-13;
 167-193 were then done ahead of time, so it restarts with 194-195 on
 2026-11-20 (196-197 on the 21st, ...). 194-311 were again done ahead of time, so
-it restarts once more with 312-313 on 2026-12-25 (314-315 on the 26th, and so on
-through siman 697). --due lists, in order,
+it restarts once more with 312-313 on 2026-12-25 (314-315 on the 26th, ...).
+324-333 were done ahead of time, so it restarts with 334-335 on 2027-01-01
+(336-337 on the 2nd, and so on through siman 697). --due lists, in order,
 every siman whose day has come and that has no file yet - normally today's
 two, more if a day was missed (at most 6, so one run never balloons).
 
@@ -25,7 +26,8 @@ NK = ROOT / "site" / "data" / "nk"
 START_DATE = datetime.date(2026, 11, 20)
 START_SIMAN = 194
 # each restart: (first siman, its date); a siman follows the last restart at or before it
-RESTARTS = [(START_SIMAN, START_DATE), (312, datetime.date(2026, 12, 25))]
+RESTARTS = [(START_SIMAN, START_DATE), (312, datetime.date(2026, 12, 25)),
+            (334, datetime.date(2027, 1, 1))]
 PER_DAY = 2
 LAST = 697
 MAX_PER_RUN = 6

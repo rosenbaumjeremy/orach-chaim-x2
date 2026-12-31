@@ -2,8 +2,9 @@
 
 Instructions for the cloud routine that runs every morning at 03:00 Israel time. Two
 simanim a day (it began with 167-168 on 2026-11-13; after 167-193 were done ahead, it
-restarted with 194-195 on 2026-11-20; after 194-311 were done ahead, it restarts again
-with 312-313 on 2026-12-25, 314-315 on the 26th, and so on to 697), it
+restarted with 194-195 on 2026-11-20; after 194-311 were done ahead, it restarted again
+with 312-313 on 2026-12-25; after 324-333 were done ahead, it restarts with 334-335 on
+2027-01-01, 336-337 on the 2nd, and so on to 697), it
 studies what the nosei kelim on Sefaria say on each siman, writes a brief for the
 "נושאי הכלים" panel on the siman's page, writes the siman's quiz (חידון), and
 publishes both to the site.
